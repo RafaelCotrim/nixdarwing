@@ -1,0 +1,12 @@
+{ pkgs, lib, config, ... }: 
+{
+  options = {
+    (option or package).enable = lib.mkEnableOption "enables {{ display or package }}";
+  };
+
+  config =  lib.mkIf config.(option or package).enable {
+    environment.systemPackages = [ 
+        pkgs.(option or package)
+    ];
+  };
+}

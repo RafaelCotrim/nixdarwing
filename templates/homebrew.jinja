@@ -1,12 +1,12 @@
 { pkgs, lib, config, ... }:
 {
   options = {
-    {{optionName}}Homebrew.enable = lib.mkEnableOption "enables {{packageDisplayName}}";
+    {{ (option or package) }}Homebrew.enable = lib.mkEnableOption "enables {{ display or package }}";
   };
 
-  config =  lib.mkIf config.dockerHomebrew.enable {
+  config = lib.mkIf config.{{ (optionName or package) }}Homebrew.enable {
     homebrew.casks = [
-        "{{packageName}}"
+      "{{ package }}"
     ];
   };
 }
