@@ -3,7 +3,7 @@
       system.primaryUser = "rafaelcotrim";
 	    nixpkgs.config.allowUnfree = true;
 
-      imports = [ ../../modules/templates/work.nix ];
+      imports = [ ../../modules/groups/work.nix ];
 
       
 
@@ -23,6 +23,7 @@
           pkgs.sops
           pkgs.obsidian
           (pkgs.azure-cli.withExtensions [ pkgs.azure-cli.extensions.aks-preview ])
+          pkgs.jinja2-cli
         ];
 
       homebrew = {
